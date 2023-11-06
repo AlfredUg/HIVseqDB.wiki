@@ -1,5 +1,9 @@
-## Data management
+## Getting started
 
-## Data analysis
+## Installation
 
-## Portability
+### Docker
+
+### Development
+
+## Citation
