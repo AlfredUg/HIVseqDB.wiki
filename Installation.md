@@ -1,4 +1,0 @@
-## Docker installation
-
-
-## Native installation
