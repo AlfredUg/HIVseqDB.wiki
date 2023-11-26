@@ -71,14 +71,14 @@ This section provides guidelines for making changes to sample metadata fields in
 #### Adding Fields
 
 To add a new field to the database model, follow these steps:
-- Open the relevant Django model file. `$(PWD)/uploads/models.py`
+- Open the relevant Django model file: `$(PWD)/uploads/models.py`
 - Add the new field using the appropriate Django field type to the `Sample` or `Participant` class.
 - Run migrations: `python manage.py makemigrations and python manage.py migrate`.
 
 #### Deleting Fields
 
 To remove a field from the database model:
-- Open the relevant Django model file. `$(PWD)/uploads/models.py`
+- Open the relevant Django model file: `$(PWD)/uploads/models.py`
 - Remove the field from the appropriate model, under the `Sample` or `Participant` class.
 - Run migrations to apply changes: `python manage.py makemigrations and python manage.py migrate`.
 
@@ -86,20 +86,20 @@ To remove a field from the database model:
 
 This section provides guidelines for customizing reports in HIVseqDB. Whether you are modifying views or adjusting templates, these instructions will help you reflect changes accurately. We will use the drug resistance template as an example to demonstrate report customization.
 
-**Adding Fields to Reports**:
+**Adding fields to reports**:
 
 To include additional fields in reports:
 - Open the Django views file responsible for generating the report: `$(PWD)/analysis/views.py` and make changes to the `drug_resistance_report` function to suit your requirements. 
 - Ensure that the processed data is correctly passed to the template.
 
-**Adjusting Templates**
+**Adjusting templates**
 
 To display new fields in the report template:
-- Open the HTML template file associated with the report `$(PWD)/templates/analysis/drug_resistance_report.html`.
+- Open the HTML template file associated with the report: `$(PWD)/templates/analysis/drug_resistance_report.html`.
 - Integrate HTML elements to present the new fields.
 - Utilize Django template tags to access and showcase the added data.
+- If changes to the report layout are needed, edit the CSS styles in the template `$(PWD)/templates/analysis/drug_resistance_report.html` to adjust the visual presentation.
 
-**Modifying Report Layout:**
+**Changing the header image on drug resistance reports**
 
-If changes to the report layout are needed:
-- Edit the CSS styles in the template `$(PWD)/templates/analysis/drug_resistance_report.html` to adjust the visual presentation.
+Currently, HIVseqDB generates a drug resistance with a [header image of Uganda Virus Research Institute](https://github.com/AlfredUg/HIVseqDB/blob/dev/base/static/base/dr-report-header.png). This can easily be replaced with a custom header image. Simply get a desired header image and name it `dr-report-header.png`, and add it to the path `$(PWD)/static/base/dr-report-header.png`.
