@@ -73,44 +73,33 @@ This section provides guidelines for making changes to sample metadata fields in
 To add a new field to the database model, follow these steps:
 - Open the relevant Django model file. `$(PWD)/uploads/models.py`
 - Add the new field using the appropriate Django field type to the `Sample` or `Participant` class.
-- Run migrations: python manage.py makemigrations and python manage.py migrate.
+- Run migrations: `python manage.py makemigrations and python manage.py migrate`.
 
 #### Deleting Fields
 
 To remove a field from the database model:
 - Open the relevant Django model file. `$(PWD)/uploads/models.py`
 - Remove the field from the appropriate model, under the `Sample` or `Participant` class.
-- Run migrations to apply changes: python manage.py makemigrations and python manage.py migrate.
+- Run migrations to apply changes: `python manage.py makemigrations and python manage.py migrate`.
 
 ## Report templates and logos
 
-This section provides guidelines for customizing reports in HIVseqDB. Whether you are modifying views or adjusting templates, these instructions will help you reflect changes accurately.
-
-
-#### Modifying Views
+This section provides guidelines for customizing reports in HIVseqDB. Whether you are modifying views or adjusting templates, these instructions will help you reflect changes accurately. We will use the drug resistance template as an example to demonstrate report customization.
 
 **Adding Fields to Reports**:
 
 To include additional fields in reports:
-- Open the Django views file responsible for generating the report (e.g., views.py).
-- Update the query to retrieve the desired data.
-- Adjust the context passed to the template to include the new fields.
-
-**Adjusting Data Processing Logic**:
-
-If the report involves complex data processing:
-- Navigate to the relevant view function.
-- Modify the data processing logic to suit your requirements.
+- Open the Django views file responsible for generating the report: `$(PWD)/analysis/views.py` and make changes to the `drug_resistance_report` function to suit your requirements. 
 - Ensure that the processed data is correctly passed to the template.
 
 **Adjusting Templates**
 
 To display new fields in the report template:
-- Open the HTML template file associated with the report.
+- Open the HTML template file associated with the report `$(PWD)/templates/analysis/drug_resistance_report.html`.
 - Integrate HTML elements to present the new fields.
 - Utilize Django template tags to access and showcase the added data.
 
 **Modifying Report Layout:**
+
 If changes to the report layout are needed:
-- Edit the CSS styles in the template to adjust the visual presentation.
-- Ensure the layout changes enhance readability and clarity.
+- Edit the CSS styles in the template `$(PWD)/templates/analysis/drug_resistance_report.html` to adjust the visual presentation.
