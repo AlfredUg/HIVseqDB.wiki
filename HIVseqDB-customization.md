@@ -1,6 +1,6 @@
 ## Sample data variables
 
-### Template Structure and Guidelines for Input
+### Template structure and guidelines
 
 This guide is designed to help users understand and correctly input data into the [HIVseqDB sample metadata template](https://github.com/AlfredUg/HIVseqDB/blob/main/data/Santiago2016_short.csv). 
 
@@ -64,11 +64,23 @@ The template consists of the following fields:
 - It is crucial to specify this information during the data upload process on the data upload page, ensuring that HIVseqDB can appropriately link the FASTQ files with the corresponding sample metadata.
 - Additionally, it's important to note that HIVseqDB analyzes data based on projects. Therefore, it is necessary to specify the project ID associated with the data intended for analysis.
 
+### Making changes to sample metadata fields
 
+This section provides guidelines for making changes to sample metadata fields in HIVseqDB, covering modifications to Django models.
 
+#### Adding Fields
 
-- It is important to note that data and analysis results are categorised by their associated project ID.
+To add a new field to the database model, follow these steps:
+- Open the relevant Django model file. `$(PWD)/uploads/models.py`
+- Add the new field using the appropriate Django field type to the `Sample` or `Participant` class.
+- Run migrations: python manage.py makemigrations and python manage.py migrate.
 
+##### Deleting Fields
+
+To remove a field from the database model:
+- Open the relevant Django model file. `$(PWD)/uploads/models.py`
+- Remove the field from the appropriate model, under the `Sample` or `Participant` class.
+- Run migrations to apply changes: python manage.py makemigrations and python manage.py migrate.
 
 ## Report templates and logos
 
